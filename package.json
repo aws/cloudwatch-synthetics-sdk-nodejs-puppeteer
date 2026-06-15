@@ -1,6 +1,6 @@
 {
   "name": "cloudwatch-synthetics-sdk-nodejs-puppeteer",
-  "version": "15.0.0",
+  "version": "15.1.0",
   "private": true,
   "license": "Apache-2.0",
   "author": {
@@ -12,7 +12,7 @@
   "devDependencies": {
     "tsd": "^0.25.0",
     "typescript": "^5.4.5",
-    "puppeteer-core": "24.37.5",
+    "puppeteer-core": "24.42.0",
     "@types/node": "^20.10.0"
   },
   "dependencies": {
