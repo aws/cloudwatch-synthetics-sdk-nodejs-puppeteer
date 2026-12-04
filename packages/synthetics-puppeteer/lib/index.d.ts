@@ -1,5 +1,6 @@
 // Copyright Amazon.com, Inc. or its affiliates. All Rights Reserved.
 // SPDX-License-Identifier: Apache-2.0
+import { IncomingMessage } from 'http';
 import { LaunchOptions, Page } from 'puppeteer-core';
 
 /**
@@ -515,7 +516,7 @@ declare class Synthetics {
     executeHttpStep(
       stepName: string, 
       requestOptions: any, 
-      func?: () => Promise<void>, 
+      func?: (res: IncomingMessage) => Promise<void>,
       stepConfig?: StepConfiguration
     ): Promise<void>;
 } 
