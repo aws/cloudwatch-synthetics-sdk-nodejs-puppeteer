@@ -2,6 +2,7 @@
 // SPDX-License-Identifier: Apache-2.0
 
 import { expectType } from 'tsd';
+import { IncomingMessage } from 'http';
 import { Page, LaunchOptions } from 'puppeteer-core';
 import synthetics = require('../lib');
 
@@ -41,3 +42,9 @@ expectType<Promise<{filename: string; pageUrl: string} | undefined>>(synthetics.
 
 // Test API canary methods
 expectType<Promise<void>>(synthetics.executeHttpStep('api-test', {}));
+expectType<Promise<void>>(synthetics.executeHttpStep('api-test', {}, async () => {}));
+expectType<Promise<void>>(synthetics.executeHttpStep('api-test', {}, async (res) => {
+  expectType<IncomingMessage>(res);
+}));
+// @ts-expect-error - callback receives an IncomingMessage, not a string
+synthetics.executeHttpStep('api-test', {}, async (res: string) => {});
